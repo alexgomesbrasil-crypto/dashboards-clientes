@@ -75,6 +75,17 @@
    </div>
   </article>
 
+  <article class="iv-card" id="criativos">
+   <div><h2>Criativos ativos</h2><p class="iv-note">Anúncios que estão ativos hoje, com o resultado deles no período escolhido, do que mais investiu para o que menos investiu.</p></div>
+   <div class="iv-tw" data-source="cr_criativos_dia">
+    <table class="iv-table">
+     <thead><tr><th>Criativo</th><th>Investimento</th><th class="iv-hide-sm">Impressões</th><th>Cliques</th><th class="iv-hide-sm">CTR</th><th>Leads</th><th>Custo/lead</th></tr></thead>
+     <tbody data-draw="cr-tabela"></tbody>
+     <tfoot><tr><td>Total</td><td data-draw="cr-tot" data-k="inv">—</td><td class="iv-hide-sm" data-draw="cr-tot" data-k="imp">—</td><td data-draw="cr-tot" data-k="cli">—</td><td class="iv-hide-sm" data-draw="cr-tot" data-k="ctr">—</td><td data-draw="cr-tot" data-k="conv">—</td><td data-draw="cr-tot" data-k="cpa">—</td></tr></tfoot>
+    </table>
+   </div>
+  </article>
+
   <section class="iv-grid">
    <article class="iv-card" id="conv-campanha">
     <div><h2>Leads por campanha</h2><p class="iv-note">Cadastros recebidos pelo formulário em cada campanha.</p></div>
@@ -103,6 +114,7 @@
 window.IV = {"loc": "pt-BR", "cur": "BRL", "palette": ["#2dd4bf", "#3b82f6", "#f59e0b", "#a78bfa", "#ec4899", "#22c55e", "#38bdf8", "#f97316"], "t": {"fail": "Não carregou", "none": "Sem dados neste período"}, "metrics": {"investimento": {"label": "Investimento", "fmt": "brl", "color": "#2dd4bf"}, "conversoes": {"label": "Leads", "fmt": "dec", "color": "#22c55e"}, "cliques": {"label": "Cliques", "fmt": "int", "color": "#f59e0b"}, "impressoes": {"label": "Impressões", "fmt": "int", "color": "#a78bfa"}}};
 </script>
 <script src="../assets/app.js"></script>
+<script src="../assets/criativos.js"></script>
 <script>
 dash.draw('upd', (el) => { const a = dash.meta().atualizado; el.textContent = a ? new Date(a).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'; });
 dash.onData(() => { document.querySelectorAll('.iv-fatal').forEach((e) => { e.hidden = dash.data('diario').status !== 'error'; }); });
